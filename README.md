@@ -1,4 +1,4 @@
-# Personal Portfolio — Frontend Developer
+# Personal Portfolio — Software Developer
 
 Production-ready personal portfolio built to demonstrate modern frontend architecture, performance optimization, accessibility standards, and scalable UI engineering practices.
 
@@ -20,7 +20,9 @@ The project is not intended as a reusable template, but as a demonstration of en
 - **Next.js (App Router)** — SSR/SSG capabilities and optimized routing.
 - **TypeScript** — Strict typing for maintainability and scalability.
 - **Tailwind CSS** — Utility-first styling system for structured and consistent UI.
-- **Framer Motion** — Declarative animations with performance considerations.
+- **Motion** — Declarative animations: scroll-linked timeline, 3D tilt cards and spring transitions.
+- **Three.js + React Three Fiber + drei** — Interactive 3D hero with a refractive liquid-glass object, loaded only on the client and paused off screen.
+- **Liquid Glass UI** — Custom CSS material (backdrop blur, specular edges, pointer spotlight and SVG refraction on Chromium) with a static fallback for reduced motion.
 - **next-themes** — Hydration-safe theme management.
 - **Vercel** — Optimized deployment and edge delivery.
 

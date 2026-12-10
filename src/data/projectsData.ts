@@ -3,6 +3,80 @@ import { Project } from "@/types";
 // Projects Data
 export const projects: Project[] = [
   {
+    id: "utility-bill-reconciliation",
+    title: "Utility Bill Reconciliation Platform",
+    company: "Gane · Red Colombiana de Servicios S.A.",
+    date: "2026",
+    description:
+      "Internal platform that automates the reconciliation of utility bills for leased points of sale. Users drop a batch of PDF bills and the system extracts contract, address, services and totals, validates them, matches each contract against the store catalog and produces a formatted Excel report that explains every variation.",
+    accent: "teal",
+    technologies: ["Python", "FastAPI", "Pydantic", "pandas", "Angular 21", "PrimeNG", "Tailwind CSS", "WebSockets", "Docker"],
+    role: "Software Developer Intern · Innovation Team",
+    repoUrl: "",
+    liveUrl: "",
+    featured: true,
+    confidential: true,
+    status: "In production",
+    caseStudy: {
+      location: "Santiago de Cali, Colombia",
+      overview:
+        "An internal tool used by the leasing area to reconcile monthly utility bills across many points of sale. I refactored it during my internship: a cleaner backend pipeline, a rebuilt Angular front end and a safety net of tests so the parser could evolve without breaking reports.\n\nDue to confidentiality agreements, the source code and live application cannot be publicly shared.",
+      contributions: [
+        "Rebuilt the upload flow on a single WebSocket channel that accepts ZIP/TAR archives or loose PDFs and streams progress to the UI (preparing → processing → ready).",
+        "Refactored the FastAPI pipeline into clear stages: text extraction, parsing and validation against declared totals, catalog matching and Excel report generation with pandas and openpyxl.",
+        "Migrated the front end to Angular 21 standalone components with signals, PrimeNG and Tailwind CSS, including a reusable drag-and-drop file zone.",
+        "Built a golden-file characterization harness that compares counts, the exact Excel output and logs before and after each change, plus an end-to-end WebSocket smoke test, a health endpoint and rotating logs.",
+        "Presented the changes to the team as an RFC.",
+      ],
+      impact:
+        "Reconciling a month of bills takes a single upload, the report explains why each bill went up or down, and the test harness makes future changes to the parser safe.",
+    },
+  },
+  {
+    id: "draw-number-generator",
+    title: "Lottery Draw System — PostgreSQL Migration",
+    company: "Gane · Red Colombiana de Servicios S.A.",
+    date: "2026",
+    description:
+      "Maintenance and evolution of the company's random-number generation system for lottery draws. I migrated its data layer from Oracle to PostgreSQL and added a module that stores official draw certificates with versioning, PDF output and audit logging. Released to production in December 2026.",
+    accent: "indigo",
+    technologies: ["PostgreSQL", "Oracle", "SQL", "Data migration", "PDF generation", "Audit logging"],
+    role: "Software Developer Intern · Innovation Team",
+    repoUrl: "",
+    liveUrl: "",
+    featured: true,
+    confidential: true,
+    status: "In production",
+    caseStudy: {
+      location: "Santiago de Cali, Colombia",
+      overview:
+        "A business-critical system used to generate the random numbers for lottery draws. Its data lived in a legacy Oracle database and draw certificates were produced by hand without being stored. I modernized it during my internship and took the change through testing and the production release.\n\nDue to confidentiality agreements, the source code and live application cannot be publicly shared.",
+      contributions: [
+        "Migrated the data-access layer from Oracle to PostgreSQL, with environment-based switching between demo and production.",
+        "Built a persistent draw-certificate module: sequential numbering per lottery, stored PDFs, versioned edits, printing, role-based signer catalog and a final-approval state.",
+        "Extended auditing to cover contingency and pre-draw events and fixed data normalization issues found during testing.",
+        "Prepared the change request, risk assessment, test plan and rollback plan, and supported the production release.",
+      ],
+      impact:
+        "Draw certificates are now generated, stored and versioned by the system instead of by hand, and the application runs on the company's current PostgreSQL platform.",
+    },
+  },
+  {
+    id: "ai-triage",
+    title: "AI-Triage — Voice-based Medical Triage",
+    company: "Undergraduate Thesis · Universidad del Valle",
+    date: "2026",
+    description:
+      "Intelligent triage assistant for the Colombian clinical context. A microservices pipeline turns a patient's spoken description into text, extracts clinical entities with biomedical Spanish NLP, assigns a Manchester Triage System level (1–5) with an LLM and a rule-based fallback, and syncs the result as HL7 FHIR R4 resources.",
+    accent: "sky",
+    technologies: ["Python", "FastAPI", "Whisper", "RoBERTa", "Claude API", "HL7 FHIR R4", "React", "Zustand", "Docker Compose"],
+    role: "Author · Full-stack & ML",
+    repoUrl: "https://github.com/kevinJ1910/ai-triage",
+    liveUrl: "",
+    featured: true,
+    status: "In progress",
+  },
+  {
     id: "terra-quest",
     title: "TerraQuest",
     company: "Personal Project",

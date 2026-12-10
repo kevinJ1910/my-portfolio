@@ -5,6 +5,8 @@ import Footer from "@/components/layout/Footer"
 import LiquidBackground from "@/components/ui/LiquidBackground"
 import { ThemeProvider } from "@/components/ui/ThemeProvider"
 import { MotionProvider } from "@/components/providers/MotionProvider"
+import LiquidGlassFilter from "@/components/ui/LiquidGlassFilter"
+import ScrollProgress from "@/components/ui/ScrollProgress"
 import "./globals.css"
 
 // Geist fonts
@@ -22,18 +24,18 @@ const geistMono = Geist_Mono({
 // Metadata
 export const metadata: Metadata = {
   title: { 
-    default: "Kevin Jordan | Frontend Developer", 
+    default: "Kevin Jordan | Software Developer", 
     template: "%s | Kevin Jordan" 
   },
-  description: "Portfolio of Kevin Jordan, a Frontend Developer student at Universidad del Valle, Cali, Colombia. Specialized in React, Next.js and TypeScript.",
-  keywords: ["Kevin Jordan", "Frontend Developer", "Sistems Engineer", "Portfolio", "React", "Next.js", "TypeScript", "Universidad del Valle", "Cali", "Colombia"],
+  description: "Portfolio of Kevin Jordan, Systems Engineering student at Universidad del Valle and Software Developer Intern at Gane in Cali, Colombia. Python, FastAPI, Angular, React, Next.js and PostgreSQL.",
+  keywords: ["Kevin Jordan", "Software Developer", "Frontend Developer", "Systems Engineer", "Portfolio", "React", "Next.js", "TypeScript", "Angular", "FastAPI", "Python", "PostgreSQL", "Universidad del Valle", "Cali", "Colombia"],
   authors: [{ name: "Kevin Jordan" }],
   creator: "Kevin Jordan",
   openGraph: {
     type: "website",
     locale: "en_CO",
-    title: "Kevin Jordan | Frontend Developer",
-    description: "Frontend Developer Portfolio",
+    title: "Kevin Jordan | Software Developer",
+    description: "Software Developer Portfolio",
     siteName: "Kevin Jordan Portfolio",
     images: [
       {
@@ -46,8 +48,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Kevin Jordan | Frontend Developer",
-    description: "Frontend Developer Portfolio",
+    title: "Kevin Jordan | Software Developer",
+    description: "Software Developer Portfolio",
     images: ["/og-image.png"],
   },
   robots: { index: true, follow: true },
@@ -63,6 +65,8 @@ export default function RootLayout({
       <body className={`${geistSans.variable} ${geistMono.variable} font-sans antialiased`}>
         <ThemeProvider>
           <MotionProvider>
+            <LiquidGlassFilter />
+            <ScrollProgress />
             <LiquidBackground />
             <div className="relative" style={{ zIndex: 1 }}>
               <Navbar />

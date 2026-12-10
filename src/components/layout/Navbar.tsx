@@ -9,6 +9,7 @@ import { m, AnimatePresence } from "motion/react";
 const NAV_LINKS = [
   { label: "Hero", href: "#hero" },
   { label: "About", href: "#about" },
+  { label: "Experience", href: "#experience" },
   { label: "Skills", href: "#skills" },
   { label: "Projects", href: "#projects" },
   { label: "Contact", href: "#contact" },
@@ -105,7 +106,7 @@ export default function Navbar() {
       {/* Navigation container */}
       <nav className="container mx-auto px-6">
         {/* Navigation bar */}
-        <div className={`glass rounded-2xl px-6 py-3 flex items-center justify-between border-white/40 transition-all ${navbarTextColor} ${scrolled ? 'shadow-lg' : 'shadow-none'}`}>
+        <div className={`glass liquid-glass-refract rounded-2xl px-6 py-3 flex items-center justify-between transition-all ${navbarTextColor} ${scrolled ? 'shadow-lg' : 'shadow-none'}`}>
           {/* Logo / Name */}
           <Link href="#hero" className={`${navbarTextColor === 'text-white' ? 'text-white lg:text-slate-900' : 'text-slate-900'} text-xl font-display font-bold dark:text-white`}>
             KJA <span className="text-teal-500">.</span>
@@ -122,7 +123,8 @@ export default function Navbar() {
                     ${navbarTextColor === 'text-white' && (link.href === '#hero' || link.href === '#about') ? '2xl:text-white' : 'text-slate-900'} 
                     ${navbarTextColor === 'text-white' && (link.href === '#skills' || link.href === '#projects' || link.href === '#hero' || link.href === '#about') ? 'max-2xl:text-white' : 'text-slate-900'} 
                     ${navbarTextColor === 'text-white' && (link.href === '#contact') ? 'max-xl:text-white' : 'text-slate-900'}
-                    text-sm font-semibold dark:text-slate-400 hover:text-teal-600 transition-colors`
+                    text-sm font-semibold dark:text-slate-400 hover:text-teal-600 transition-colors`,
+                    activeSection === link.href.replace("#", "") && "text-teal-600! dark:text-teal-400!"
                   )}
                 >
                   {link.label}

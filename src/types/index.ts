@@ -26,13 +26,17 @@ export interface Project {
   company: string;
   date: string;
   description: string;
-  image: string;
+  /** Screenshot of the project. Confidential projects without one get a generated cover. */
+  image?: string;
+  /** Accent used by the generated cover */
+  accent?: "teal" | "indigo" | "sky" | "pink";
   technologies: string[];
   role: string;
   repoUrl: string;
   liveUrl: string;
   featured: boolean;
   confidential?: boolean;
+  status?: "In production" | "In progress";
   caseStudy?: {
     overview: string;
     contributions: string[];
@@ -46,4 +50,18 @@ export interface ContactData {
   github: { name: string; user: string; url: string };
   linkedin: { name: string; user: string; url: string };
   instagram: { name: string; user: string; url: string };
+}
+
+export interface Experience {
+  id: string;
+  kind: "work" | "education";
+  role: string;
+  organization: string;
+  team?: string;
+  period: string;
+  location: string;
+  summary: string;
+  highlights: string[];
+  technologies: string[];
+  current?: boolean;
 }

@@ -8,6 +8,7 @@ import { FaGithub, FaLinkedin, FaInstagram } from "react-icons/fa";
 import { SiGmail } from "react-icons/si";
 import { TERMINAL_COMMANDS } from "@/data/heroData";
 import { contacData } from "@/data/contactData";
+import HeroCanvas from "@/components/three/HeroCanvas";
 
 // Social links
 const SOCIAL_LINKS = [
@@ -25,9 +26,10 @@ export const TerminalHero = () => {
   const [displayText, setDisplayText] = useState('');
   const fullText = `const developer = {
   name: "Kevin Jordan Alzate",
-  role: "Systems Engineering student",
+  role: "Software Developer Intern @ Gane",
+  stack: ["Python", "FastAPI", "Angular", "React", "PostgreSQL"],
   location: "Santiago de Cali, CO",
-  status: "Looking for new challenges",
+  status: "Shipping internal tools to production",
   motto: "Transforming ideas into digital experiences"
 };`
 
@@ -63,8 +65,11 @@ export const TerminalHero = () => {
   };
 
   return (
-    <section id="hero" className="min-h-screen flex items-center justify-center pt-24 pb-12 px-6">
-      <div className="container mx-auto max-w-5xl grid lg:grid-cols-2 gap-12 items-center">
+    <section id="hero" className="relative isolate overflow-hidden min-h-screen flex items-center justify-center pt-28 pb-12 px-6">
+      {/* 3D scene (client only, skipped for reduced motion) */}
+      <HeroCanvas />
+
+      <div className="container mx-auto max-w-6xl grid lg:grid-cols-2 gap-12 items-center">
         <m.div
           initial={{ opacity: 0, x: -30 }}
           animate={{ opacity: 1, x: 0 }}
@@ -73,17 +78,21 @@ export const TerminalHero = () => {
           {/* Badge */}
           <div className="space-y-4">
             <m.span
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              className="inline-block mb-0 mt-1 px-4 py-2 rounded-full bg-teal-500/10 text-teal-600 dark:text-teal-400 text-sm font-bold border border-teal-500/20 "
+              initial={{ opacity: 0, y: -8 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="liquid-glass inline-flex items-center gap-2 mb-0 mt-1 px-4 py-2 rounded-full text-teal-700 dark:text-teal-300 text-sm font-bold"
             >
-              Available for projects
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full rounded-full bg-teal-400 opacity-75 animate-ping motion-reduce:hidden" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-teal-500" />
+              </span>
+              <span className="relative z-10">Software Developer Intern @ Gane</span>
             </m.span>
-            <h1 className="text-5xl md:text-7xl font-display font-bold leading-tight">
-              Hi, I'm <span className="text-teal-500">Kevin</span>
+            <h1 className="text-5xl md:text-7xl font-display font-bold leading-tight tracking-tight">
+              Hi, I&apos;m <span className="text-gradient-animated">Kevin</span>
             </h1>
             <p className="text-xl text-slate-600 dark:text-slate-400 max-w-lg">
-              Frontend Developer focused on building  <span className="text-slate-900 dark:text-white font-bold">scalable</span>, <span className="text-slate-900 dark:text-white font-bold">optimized</span>, <span className="text-slate-900 dark:text-white font-bold">production-ready web applications</span>, with a strong emphasis on architecture, performance, accessibility and user experience.
+              Software developer building <span className="text-slate-900 dark:text-white font-bold">scalable</span>, <span className="text-slate-900 dark:text-white font-bold">well-tested</span>, <span className="text-slate-900 dark:text-white font-bold">production-ready applications</span>, from Python services and database migrations to fast, accessible web interfaces.
             </p>
           </div>
 
@@ -107,17 +116,19 @@ export const TerminalHero = () => {
           <div className="flex flex-wrap gap-4">
             <Link
               href="#projects"
-              className="px-8 py-4 bg-slate-900 dark:bg-white dark:text-slate-900 text-white rounded-2xl font-bold hover:scale-105 transition-all shadow-xl"
+              className="px-8 py-4 bg-slate-900 dark:bg-white dark:text-slate-900 text-white rounded-2xl font-bold hover:scale-105 transition-all shadow-xl shadow-teal-500/20"
             >
               View Projects
             </Link>
             <Link
               href="/CV.pdf"
               download="CV.pdf"
-              className="px-8 py-4 glass rounded-2xl font-bold flex items-center gap-2 hover:bg-white/20 hover:scale-105 transition-all"
+              className="px-8 py-4 glass rounded-2xl font-bold flex items-center gap-2 hover:scale-105 transition-transform"
             >
-              Download CV
-              <Download size={20} />
+              <span className="relative z-10 flex items-center gap-2">
+                Download CV
+                <Download size={20} />
+              </span>
             </Link>
           </div>
         </m.div>
@@ -127,15 +138,15 @@ export const TerminalHero = () => {
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ delay: 0.2 }}
-          className="relative"
+          className="relative lg:translate-y-20"
         >
           <div className="absolute -inset-4 bg-linear-to-tr from-teal-500/20 to-blue-500/20 rounded-2xl blur-2xl -z-10" />
           <div
-            className="glass rounded-2xl overflow-hidden border-white/30 dark:border-white/10 shadow-2xl"
+            className="glass rounded-2xl overflow-hidden shadow-2xl"
             data-navbar-contrast="dark"
           >
             {/* Terminal Header */}
-            <div className="bg-slate-900/80 px-4 py-3 flex items-center gap-2 border-b border-white/10">
+            <div className="relative z-10 bg-slate-900/60 px-4 py-3 flex items-center gap-2 border-b border-white/10">
               <div className="flex gap-1.5">
                 <div className="w-3 h-3 rounded-full bg-red-500" />
                 <div className="w-3 h-3 rounded-full bg-yellow-500" />
@@ -150,7 +161,7 @@ export const TerminalHero = () => {
             </div>
 
             {/* Terminal Content */}
-            <div className="p-6 font-mono text-sm h-[400px] overflow-y-auto bg-slate-950/90 text-teal-500/90 no-scrollbar">
+            <div className="relative z-10 p-6 font-mono text-sm h-[400px] overflow-y-auto bg-slate-950/70 text-teal-500/90 no-scrollbar">
               <div className="mb-4 whitespace-pre-wrap text-blue-400">
                 {displayText}
                 <span className="terminal-cursor" />
@@ -172,6 +183,7 @@ export const TerminalHero = () => {
                   type="text"
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
+                  aria-label="Terminal command"
                   className="flex-1 bg-transparent border-none outline-none text-white"
                 />
               </form>
